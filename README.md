@@ -1,5 +1,10 @@
 # ДЗ по Docker
 
+
+
+![](image-1.png)
+
+
 Упакуйте готовое веб-приложение со счётчиком в Docker. Код приложения менять запрещено.
 
 ## Исходники
@@ -80,4 +85,83 @@
 - Любые файлы который вы считаете нужным
 
 Добавьте короткий отчёт о проверках; для 10 баллов — скрипт проверки.
+
+
+
+
+
+
+
+-------------------------------------------------------------------------------------------------------------
+
+
+
+
+Как запустить
+
+Открыть Docker Desktop и терминал в папке проекта.
+
+```bash
+cp .env.example .env
+```
+
+В .env можно поменять порт APP_PORT (по умолчанию 8080) и приветствие GREETING (по умолчанию Hello, Docker!).
+     
+Вариант с SQLite:
+
+```bash
+docker compose -p counter-sqlite -f compose.sqlite.yaml up -d --build
+```
+
+Перед запуском варика с Redis остановить SQLite:
+
+```bash
+docker compose -p counter-sqlite -f compose.sqlite.yaml down
+```
+
+Вариант с Redis:
+
+```bash
+docker compose up -d --build --wait --wait-timeout 60 
+```
+
+Открыть в браузере localhost:8080. Если порт изменён в .env, использовать его.
+
+
+_____
+Остановить приложение:
+
+
+```bash
+docker compose down
+```
+
+Проверка
+
+```bash
+chmod +x scripts/check.sh
+./scripts/check.sh > check-1.log 2>&1 && ./scripts/check.sh > check-2.log 2>&1
+```
+
+Оба запуска закончились PASS. Результаты находятся в файлах check-1.log и check-2. log. 
+
+Сначала счётчик был 0, после трёх POST стал 3.
+После пересоздания app и после down / up осталось 3.
+При stop redis запрос /healthz вернул 200, а /readyz и POST /increment — 503.
+После start redis GET вернул 3, следующий POST — 4.
+Приложение при этом не перезапускалось.    
+
+Скриптик сохранил копию данных в backups/ и удалил тестовый проект вместе с volumes через down -v.
+
+
+
+
+
+![alt text](Сигма.png)
+
+
+
+# Спасибо за внимание!!
+
+
 

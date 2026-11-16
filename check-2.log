@@ -1,0 +1,149 @@
+Docker Compose version v5.7.0
+ Image check-1794852284-23193-20155-app Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 594B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 327B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.13-slim
+#3 DONE 0.7s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 94B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 94B done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/library/python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90
+#6 resolve docker.io/library/python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90 done
+#6 DONE 0.0s
+
+#7 [2/5] WORKDIR /app
+#7 CACHED
+
+#8 [4/5] RUN pip install --no-cache-dir -r requirements.txt     && mkdir /data     && chown 1000:1000 /data
+#8 CACHED
+
+#9 [3/5] COPY app/requirements.txt .
+#9 CACHED
+
+#10 [5/5] COPY app/app.py .
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:bcd90e9e90f89cb8ab0aefcc1ef149757d77bc028807b6ac0d9500f93849e9a4 done
+#11 exporting config sha256:e7b5a2dff3d74fde51fa433597a61574cd262d3d3759ec4b3a218a0e9d3ec8ea done
+#11 exporting attestation manifest sha256:40c28a4e34f7b04f27ccc7d6a69c3fb5889f154a6e864aa70316354fcff12715 done
+#11 exporting manifest list sha256:fa75742fd3f4455825039fd173bc1c5fd93ebc1781c087f956fdb468b408df70 done
+#11 naming to docker.io/library/check-1794852284-23193-20155-app:latest done
+#11 unpacking to docker.io/library/check-1794852284-23193-20155-app:latest
+#11 unpacking to docker.io/library/check-1794852284-23193-20155-app:latest 0.6s done
+#11 DONE 0.6s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image check-1794852284-23193-20155-app Built 
+ Volume check-1794852284-23193-20155_redis_data Creating 
+ Volume check-1794852284-23193-20155_redis_data Creating 
+ Network check-1794852284-23193-20155_default Creating 
+ Network check-1794852284-23193-20155_default Creating 
+ Volume check-1794852284-23193-20155_redis_data Created 
+ Volume check-1794852284-23193-20155_redis_data Created 
+ Network check-1794852284-23193-20155_default Created 
+ Network check-1794852284-23193-20155_default Created 
+ Container check-1794852284-23193-20155-redis-1 Creating 
+ Container check-1794852284-23193-20155-redis-1 Created 
+ Container check-1794852284-23193-20155-app-1 Creating 
+ Container check-1794852284-23193-20155-app-1 Created 
+ Container check-1794852284-23193-20155-redis-1 Starting 
+ Container check-1794852284-23193-20155-redis-1 Started 
+ Container check-1794852284-23193-20155-redis-1 Waiting 
+ Container check-1794852284-23193-20155-redis-1 Healthy 
+ Container check-1794852284-23193-20155-app-1 Starting 
+ Container check-1794852284-23193-20155-app-1 Started 
+ Container check-1794852284-23193-20155-app-1 Waiting 
+ Container check-1794852284-23193-20155-redis-1 Waiting 
+ Container check-1794852284-23193-20155-redis-1 Healthy 
+ Container check-1794852284-23193-20155-app-1 Healthy 
+Начальный счётчик и три POST
+GET /: count=0, ожидается 0
+POST /increment: count=1, ожидается 1
+POST /increment: count=2, ожидается 2
+POST /increment: count=3, ожидается 3
+GET /: count=3, ожидается 3
+Пересоздание только приложения
+ Container check-1794852284-23193-20155-app-1 Recreate 
+ Container check-1794852284-23193-20155-app-1 Recreated 
+ Container check-1794852284-23193-20155-app-1 Starting 
+ Container check-1794852284-23193-20155-app-1 Started 
+GET /: count=3, ожидается 3
+Сохранение данных после down/up
+ Container check-1794852284-23193-20155-app-1 Stopping 
+ Container check-1794852284-23193-20155-app-1 Stopped 
+ Container check-1794852284-23193-20155-app-1 Removing 
+ Container check-1794852284-23193-20155-app-1 Removed 
+ Container check-1794852284-23193-20155-redis-1 Stopping 
+ Container check-1794852284-23193-20155-redis-1 Stopped 
+ Container check-1794852284-23193-20155-redis-1 Removing 
+ Container check-1794852284-23193-20155-redis-1 Removed 
+ Network check-1794852284-23193-20155_default Removing 
+ Network check-1794852284-23193-20155_default Removed 
+ Network check-1794852284-23193-20155_default Creating 
+ Network check-1794852284-23193-20155_default Creating 
+ Network check-1794852284-23193-20155_default Created 
+ Network check-1794852284-23193-20155_default Created 
+ Container check-1794852284-23193-20155-redis-1 Creating 
+ Container check-1794852284-23193-20155-redis-1 Created 
+ Container check-1794852284-23193-20155-app-1 Creating 
+ Container check-1794852284-23193-20155-app-1 Created 
+ Container check-1794852284-23193-20155-redis-1 Starting 
+ Container check-1794852284-23193-20155-redis-1 Started 
+ Container check-1794852284-23193-20155-redis-1 Waiting 
+ Container check-1794852284-23193-20155-redis-1 Healthy 
+ Container check-1794852284-23193-20155-app-1 Starting 
+ Container check-1794852284-23193-20155-app-1 Started 
+ Container check-1794852284-23193-20155-redis-1 Waiting 
+ Container check-1794852284-23193-20155-app-1 Waiting 
+ Container check-1794852284-23193-20155-redis-1 Healthy 
+ Container check-1794852284-23193-20155-app-1 Healthy 
+GET /: count=3, ожидается 3
+Отключение и запуск Redis
+ Container check-1794852284-23193-20155-redis-1 Stopping 
+ Container check-1794852284-23193-20155-redis-1 Stopped 
+GET /healthz: HTTP 200, ожидается 200
+GET /readyz: HTTP 503, ожидается 503
+POST /increment: HTTP 503, ожидается 503
+ Container check-1794852284-23193-20155-redis-1 Starting 
+ Container check-1794852284-23193-20155-redis-1 Started 
+GET /: count=3, ожидается 3
+POST /increment: count=4, ожидается 4
+Резервная копия
+ Container check-1794852284-23193-20155-app-1 Stopping 
+ Container check-1794852284-23193-20155-app-1 Stopped 
+ Container check-1794852284-23193-20155-redis-1 Stopping 
+ Container check-1794852284-23193-20155-redis-1 Stopped 
+ Container check-1794852284-23193-20155-redis-run-6493e8681406 Creating 
+ Container check-1794852284-23193-20155-redis-run-6493e8681406 Created 
+Копия: backups/check-1794852284-23193-20155.tar.gz
+Удаление тестового проекта вместе с volumes
+ Container check-1794852284-23193-20155-app-1 Stopping 
+ Container check-1794852284-23193-20155-app-1 Stopped 
+ Container check-1794852284-23193-20155-app-1 Removing 
+ Container check-1794852284-23193-20155-app-1 Removed 
+ Container check-1794852284-23193-20155-redis-1 Stopping 
+ Container check-1794852284-23193-20155-redis-1 Stopped 
+ Container check-1794852284-23193-20155-redis-1 Removing 
+ Container check-1794852284-23193-20155-redis-1 Removed 
+ Network check-1794852284-23193-20155_default Removing 
+ Volume check-1794852284-23193-20155_redis_data Removing 
+ Volume check-1794852284-23193-20155_redis_data Removed 
+ Image check-1794852284-23193-20155-app:latest Removing 
+ Image check-1794852284-23193-20155-app:latest Removed 
+ Network check-1794852284-23193-20155_default Removed 
+PASS

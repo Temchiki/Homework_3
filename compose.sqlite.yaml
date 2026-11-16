@@ -1,0 +1,16 @@
+# Самостоятельная конфигурация уровня 6, не override для compose.yaml.
+services:
+  app:
+    build: .
+    environment:
+      PORT: "8000"
+      GREETING: "${GREETING:-Hello, Docker!}"
+      STORAGE: sqlite
+      DATA_FILE: /data/counter.db
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8000"
+    volumes:
+      - sqlite_data:/data
+
+volumes:
+  sqlite_data:
